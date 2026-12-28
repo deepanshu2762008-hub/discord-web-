@@ -1,0 +1,2129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Soulmates Hub™ | Gaming • Music • Chill • Dating • Giveaways</title>
+  <meta name="description" content="A cozy corner of the internet to chat, vibe, game, and meet your Soulmates. Join Soulmates Hub™ on Discord." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-base: #0c0912;
+      --bg-mid: #161022;
+      --bg-plum: #241336;
+      --pink: #ffb6c1;
+      --pink-bright: #ffd1da;
+      --pink-deep: #ff7fa3;
+      --lavender: #b983ff;
+      --accent: #e06d9f;
+      --white: #ffffff;
+      --muted: rgba(255, 255, 255, 0.72);
+      --subtle: rgba(255, 255, 255, 0.5);
+      --glass: rgba(255, 255, 255, 0.06);
+      --glass-strong: rgba(22, 16, 34, 0.68);
+      --border: rgba(255, 182, 193, 0.16);
+      --border-soft: rgba(255, 255, 255, 0.1);
+      --shadow-glow: 0 20px 60px rgba(255, 127, 163, 0.18), 0 8px 32px rgba(0, 0, 0, 0.45);
+      --radius-pill: 999px;
+      --radius-xl: 28px;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg-base);
+    }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      color: var(--white);
+      background:
+        radial-gradient(1100px 680px at 50% -8%, rgba(185, 131, 255, 0.24), transparent 62%),
+        radial-gradient(900px 620px at 18% 22%, rgba(255, 127, 163, 0.18), transparent 60%),
+        radial-gradient(900px 640px at 84% 58%, rgba(138, 79, 255, 0.18), transparent 62%),
+        radial-gradient(850px 560px at 22% 86%, rgba(255, 182, 193, 0.14), transparent 62%),
+        linear-gradient(180deg, #0b0811 0%, #140e20 35%, #191028 68%, #0c0912 100%);
+      background-attachment: fixed;
+      overflow-x: hidden;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Ambient vertical light streaks inspired by the reference video */
+    .ambient-streaks {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .streak {
+      position: absolute;
+      top: -20%;
+      width: 1px;
+      height: 160px;
+      background: linear-gradient(180deg, transparent, rgba(255, 182, 193, 0.45), transparent);
+      opacity: 0.32;
+      animation: fall var(--dur, 12s) linear infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-10vh); opacity: 0; }
+      15% { opacity: 0.38; }
+      85% { opacity: 0.24; }
+      100% { transform: translateY(120vh); opacity: 0; }
+    }
+
+    /* Scroll progress hairline */
+    .scroll-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--pink), var(--lavender), var(--pink-deep));
+      z-index: 120;
+      transition: width 0.08s linear;
+    }
+
+    /* Floating Glass Pill Navbar */
+    .nav-wrap {
+      position: fixed;
+      top: 18px;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 0 20px;
+      display: flex;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .navbar {
+      pointer-events: auto;
+      width: 100%;
+      max-width: 1120px;
+      height: 62px;
+      padding: 8px 10px 8px 14px;
+      border-radius: var(--radius-pill);
+      background: rgba(20, 14, 31, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(22px) saturate(140%);
+      -webkit-backdrop-filter: blur(22px) saturate(140%);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.38);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      transition: background 0.3s ease, border-color 0.3s ease;
+    }
+
+    .navbar.scrolled {
+      background: rgba(16, 11, 25, 0.84);
+      border-color: rgba(255, 182, 193, 0.22);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--white);
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 700;
+      font-size: 0.98rem;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #ffdbe2, #ff85a9 52%, #7e48d6 100%);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 20px rgba(255, 150, 178, 0.45);
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+      flex-shrink: 0;
+    }
+
+    .brand-mark svg {
+      width: 20px;
+      height: 20px;
+      fill: #140b1d;
+    }
+
+    .brand-tag {
+      font-size: 0.66rem;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 182, 193, 0.14);
+      border: 1px solid rgba(255, 182, 193, 0.32);
+      color: var(--pink-bright);
+      letter-spacing: 0.06em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 0.87rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--pink-bright);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--white);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      transform: translateY(-1px);
+      background: rgba(255, 182, 193, 0.16);
+      border-color: rgba(255, 182, 193, 0.35);
+    }
+
+    .btn-primary {
+      appearance: none;
+      border: 0;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: var(--radius-pill);
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: #160c1f;
+      background: linear-gradient(135deg, #ffd1da 0%, #ffb6c1 42%, #cfa0ff 100%);
+      box-shadow: 0 8px 26px rgba(255, 146, 179, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 14px 34px rgba(255, 146, 179, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      filter: brightness(1.04);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0) scale(0.99);
+    }
+
+    .btn-secondary {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: var(--radius-pill);
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: var(--white);
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(12px);
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn-secondary:hover {
+      transform: translateY(-1px);
+      background: rgba(255, 182, 193, 0.14);
+      border-color: rgba(255, 182, 193, 0.4);
+    }
+
+    .mobile-toggle {
+      display: none;
+    }
+
+    /* Container */
+    .container {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* HERO SECTION — Giant wordmark + interactive 3D centerpiece + floating glass bottom bar */
+    .hero {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 104px 20px 30px;
+      overflow: hidden;
+    }
+
+    .hero-top-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 16px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 182, 193, 0.26);
+      backdrop-filter: blur(12px);
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--pink-bright);
+      letter-spacing: 0.02em;
+      z-index: 4;
+      animation: fadeDown 0.8s ease both;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #7cf7b5;
+      box-shadow: 0 0 12px #7cf7b5;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.3); opacity: 0.65; }
+    }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-stage {
+      position: relative;
+      width: 100%;
+      max-width: 1280px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 360px;
+      margin: 12px 0 6px;
+    }
+
+    /* Giant Edge-to-Edge Wordmark — clearly readable ABOVE the 3D crystal */
+    .hero-wordmark-wrap {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      pointer-events: none;
+      margin-bottom: clamp(-36px, -4vw, -16px);
+    }
+
+    .hero-wordmark {
+      font-family: "Outfit", "Space Grotesk", sans-serif;
+      font-weight: 900;
+      font-size: clamp(2rem, 7.5vw, 6rem);
+      line-height: 0.9;
+      letter-spacing: -0.045em;
+      text-transform: uppercase;
+      text-align: center;
+      white-space: nowrap;
+      display: inline-block;
+      width: auto;
+      user-select: none;
+      background: linear-gradient(180deg, #ffffff 0%, #ffe6ec 48%, #d9a7ff 92%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 12px 34px rgba(12, 8, 22, 0.55)) drop-shadow(0 0 36px rgba(255, 162, 189, 0.25));
+      transition: opacity 0.4s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform, opacity;
+    }
+
+    .hero-sub-brand {
+      margin-top: 6px;
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 600;
+      font-size: clamp(0.72rem, 1.3vw, 0.94rem);
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: rgba(255, 220, 230, 0.85);
+      text-shadow: 0 2px 14px rgba(12, 8, 22, 0.75);
+    }
+
+    .hero-wordmark.switching {
+      opacity: 0;
+      transform: translateY(14px) scale(0.96);
+    }
+
+    /* Interactive 3D Canvas positioned cleanly below wordmark */
+    .hero-3d-wrap {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      place-items: center;
+      pointer-events: none;
+      margin-top: -8px;
+    }
+
+    #heroCanvas {
+      width: min(460px, 84vw);
+      height: min(350px, 46vh);
+      display: block;
+      filter: drop-shadow(0 28px 60px rgba(255, 127, 163, 0.34));
+    }
+
+    /* Floating glass micro badges around 3D object */
+    .float-badge {
+      position: absolute;
+      z-index: 3;
+      padding: 10px 15px;
+      border-radius: 16px;
+      background: rgba(24, 16, 38, 0.68);
+      border: 1px solid rgba(255, 182, 193, 0.25);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.36);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 0.8rem;
+      color: var(--white);
+      pointer-events: auto;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .float-badge:hover {
+      transform: translateY(-4px) scale(1.03);
+      border-color: rgba(255, 182, 193, 0.55);
+    }
+
+    .badge-left {
+      left: 6%;
+      top: 24%;
+      animation: bobA 5.4s ease-in-out infinite;
+    }
+
+    .badge-right {
+      right: 6%;
+      bottom: 22%;
+      animation: bobB 6.1s ease-in-out infinite;
+    }
+
+    .badge-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, rgba(255, 182, 193, 0.25), rgba(185, 131, 255, 0.25));
+      display: grid;
+      place-items: center;
+      font-size: 0.9rem;
+    }
+
+    .badge-sub {
+      display: block;
+      font-size: 0.68rem;
+      color: var(--muted);
+    }
+
+    @keyframes bobA {
+      0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
+      50% { transform: translateY(-10px) rotate(1deg); }
+    }
+
+    @keyframes bobB {
+      0%, 100% { transform: translateY(0px) rotate(1.5deg); }
+      50% { transform: translateY(10px) rotate(-1deg); }
+    }
+
+    /* Floating Glass Bottom Bar (Inspired directly by reference video) */
+    .hero-dock {
+      position: relative;
+      z-index: 4;
+      width: 100%;
+      max-width: 1120px;
+      padding: 18px 22px 18px 26px;
+      border-radius: 26px;
+      background: rgba(25, 17, 39, 0.64);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(22px) saturate(145%);
+      -webkit-backdrop-filter: blur(22px) saturate(145%);
+      box-shadow: 0 22px 58px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      align-items: center;
+      gap: 24px;
+      animation: fadeUp 0.9s 0.15s ease both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .dock-text h1 {
+      font-family: "Outfit", "Space Grotesk", sans-serif;
+      font-size: clamp(1.08rem, 1.8vw, 1.32rem);
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      margin-bottom: 3px;
+      line-height: 1.25;
+      text-wrap: balance;
+    }
+
+    .dock-pills {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--pink-bright);
+      letter-spacing: 0.02em;
+      margin-bottom: 4px;
+    }
+
+    .dock-text p {
+      font-size: 0.87rem;
+      color: var(--muted);
+      max-width: 540px;
+    }
+
+    .slide-dots {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 99px;
+      border: 0;
+      padding: 0;
+      background: rgba(255, 255, 255, 0.28);
+      cursor: pointer;
+      transition: width 0.28s ease, background 0.28s ease;
+    }
+
+    .dot.active {
+      width: 24px;
+      background: linear-gradient(90deg, var(--pink), var(--lavender));
+    }
+
+    .dock-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Section Headers */
+    section {
+      position: relative;
+      z-index: 2;
+      padding: 96px 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+    }
+
+    .section-kicker {
+      display: inline-block;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--pink);
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-family: "Outfit", "Space Grotesk", sans-serif;
+      font-weight: 800;
+      font-size: clamp(2rem, 4.4vw, 3.35rem);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      font-size: 0.98rem;
+      max-width: 480px;
+      margin-top: 10px;
+    }
+
+    /* Scroll reveal animation (subtle & tasteful) */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* QUICK DISCORD TELEPORT HUB */
+    .portal-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr 1fr 1fr;
+      gap: 16px;
+    }
+
+    .portal-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      text-decoration: none;
+      color: var(--white);
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 196px;
+      transform-style: preserve-3d;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      cursor: pointer;
+    }
+
+    .portal-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 182, 193, 0.22), transparent 65%);
+      opacity: 0;
+      transition: opacity 0.28s ease;
+      pointer-events: none;
+    }
+
+    .portal-card:hover::before {
+      opacity: 1;
+    }
+
+    .portal-card:hover {
+      border-color: rgba(255, 182, 193, 0.45);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .portal-card.featured {
+      background:
+        radial-gradient(circle at 85% 15%, rgba(255, 182, 193, 0.3), transparent 55%),
+        radial-gradient(circle at 12% 90%, rgba(185, 131, 255, 0.28), transparent 55%),
+        linear-gradient(145deg, rgba(48, 26, 68, 0.92), rgba(24, 15, 36, 0.95));
+      border-color: rgba(255, 182, 193, 0.36);
+    }
+
+    .portal-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .portal-emoji {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-size: 1.25rem;
+      background: rgba(255, 182, 193, 0.14);
+      border: 1px solid rgba(255, 182, 193, 0.26);
+    }
+
+    .portal-arrow {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      display: grid;
+      place-items: center;
+      font-size: 0.95rem;
+      transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease;
+    }
+
+    .portal-card:hover .portal-arrow {
+      transform: translate(3px, -3px);
+      background: var(--pink);
+      color: #160c1f;
+    }
+
+    .portal-meta {
+      margin-top: 26px;
+    }
+
+    .portal-meta h3 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.18rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .portal-meta p {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .server-id-strip {
+      margin-top: 16px;
+      padding: 13px 18px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .server-id-strip code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--pink-bright);
+      background: rgba(255, 182, 193, 0.1);
+      padding: 4px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 182, 193, 0.2);
+    }
+
+    /* FEATURES DECK (inspired by horizontal rounded showcase cards in video) */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .feature-card {
+      position: relative;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      min-height: 270px;
+      padding: 20px;
+      background: var(--card-bg, linear-gradient(155deg, rgba(44, 24, 62, 0.82), rgba(18, 12, 28, 0.92)));
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transform-style: preserve-3d;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .feature-card:hover {
+      border-color: rgba(255, 182, 193, 0.42);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), 0 0 36px rgba(255, 182, 193, 0.14);
+    }
+
+    .feature-art {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 22px;
+      transform: translateZ(24px);
+    }
+
+    .feature-badge-3d {
+      width: 58px;
+      height: 58px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      font-size: 1.55rem;
+      background: linear-gradient(145deg, rgba(255, 182, 193, 0.28), rgba(185, 131, 255, 0.2));
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.3);
+    }
+
+    .feature-num {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: rgba(255, 255, 255, 0.46);
+    }
+
+    /* Inner bottom glass panel echoing video setup cards */
+    .feature-glass {
+      padding: 18px;
+      border-radius: 18px;
+      background: rgba(25, 16, 40, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      transform: translateZ(16px);
+    }
+
+    .feature-glass h3 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--white);
+    }
+
+    .feature-glass p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* ABOUT & STATS BENTO */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .bento-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius-xl);
+      padding: 34px;
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.025));
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .bento-card.pink-tint {
+      background:
+        radial-gradient(circle at 85% 20%, rgba(255, 182, 193, 0.25), transparent 55%),
+        radial-gradient(circle at 10% 90%, rgba(185, 131, 255, 0.2), transparent 55%),
+        rgba(24, 15, 36, 0.78);
+      border-color: rgba(255, 182, 193, 0.24);
+    }
+
+    .about-copy {
+      font-size: 1.03rem;
+      color: rgba(255, 255, 255, 0.86);
+      line-height: 1.72;
+      margin-top: 14px;
+    }
+
+    .owner-row {
+      margin-top: 26px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .owner-info {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .owner-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--pink), var(--lavender));
+      display: grid;
+      place-items: center;
+      color: #160c1f;
+      font-family: "Outfit", sans-serif;
+      font-weight: 800;
+      font-size: 1.15rem;
+      box-shadow: 0 0 22px rgba(255, 182, 193, 0.35);
+    }
+
+    .stats-stack {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      height: 100%;
+    }
+
+    .stat-tile {
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 132px;
+      transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+
+    .stat-tile:hover {
+      transform: translateY(-3px);
+      border-color: rgba(255, 182, 193, 0.34);
+    }
+
+    .stat-tile.wide {
+      grid-column: span 2;
+      flex-direction: row;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .stat-val {
+      font-family: "Outfit", "Space Grotesk", sans-serif;
+      font-weight: 800;
+      font-size: clamp(1.55rem, 2.6vw, 2.15rem);
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #fff, #ffb6c1);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* DUAL HIGHLIGHT SPLIT (inspired by side-by-side promo blocks in video) */
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 18px;
+    }
+
+    .chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 20px;
+    }
+
+    .chip {
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 182, 193, 0.22);
+      font-size: 0.83rem;
+      color: rgba(255, 255, 255, 0.9);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Mini 3D rotating tag emblem */
+    .soul-tag-3d {
+      perspective: 700px;
+      display: inline-block;
+      margin-top: 22px;
+    }
+
+    .soul-tag-plate {
+      padding: 14px 26px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(255, 214, 224, 0.22), rgba(185, 131, 255, 0.22));
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow: 0 18px 40px rgba(255, 127, 163, 0.22);
+      font-family: "Outfit", sans-serif;
+      font-weight: 800;
+      font-size: 1.45rem;
+      letter-spacing: 0.08em;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      animation: tiltSpin 7s ease-in-out infinite;
+      transform-style: preserve-3d;
+    }
+
+    @keyframes tiltSpin {
+      0%, 100% { transform: rotateY(-12deg) rotateX(6deg); }
+      50% { transform: rotateY(12deg) rotateX(-6deg); }
+    }
+
+    /* RULES LIST (inspired by clean bordered rows in "Come over") */
+    .rules-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .rules-list {
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .rule-row {
+      display: grid;
+      grid-template-columns: 60px 1fr;
+      gap: 16px;
+      align-items: baseline;
+      padding: 20px 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      transition: background 0.2s ease, padding-left 0.2s ease;
+    }
+
+    .rule-row:hover {
+      background: rgba(255, 182, 193, 0.05);
+      padding-left: 14px;
+    }
+
+    .rule-index {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--pink);
+      letter-spacing: 0.08em;
+    }
+
+    .rule-text {
+      font-size: 0.96rem;
+      color: rgba(255, 255, 255, 0.9);
+      font-weight: 500;
+    }
+
+    /* Discord Connect Mini Card next to Rules */
+    .discord-cta-card {
+      border-radius: var(--radius-xl);
+      padding: 32px;
+      background:
+        radial-gradient(circle at 20% 0%, rgba(255, 182, 193, 0.28), transparent 55%),
+        radial-gradient(circle at 90% 100%, rgba(154, 96, 255, 0.28), transparent 55%),
+        rgba(22, 14, 34, 0.88);
+      border: 1px solid rgba(255, 182, 193, 0.3);
+      box-shadow: var(--shadow-glow);
+      text-align: left;
+    }
+
+    .discord-cta-card h3 {
+      font-family: "Outfit", sans-serif;
+      font-size: 1.75rem;
+      line-height: 1.1;
+      margin-bottom: 10px;
+    }
+
+    .discord-cta-card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 22px;
+    }
+
+    .cta-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Footer */
+    footer {
+      position: relative;
+      z-index: 2;
+      padding: 36px 0 48px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--subtle);
+      font-size: 0.85rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* Teleport Warp Overlay */
+    .warp-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(circle at center, rgba(255, 214, 224, 0.92) 0%, rgba(185, 131, 255, 0.72) 38%, rgba(12, 9, 18, 0.96) 80%);
+      display: grid;
+      place-items: center;
+      transition: opacity 0.28s ease;
+    }
+
+    .warp-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .warp-label {
+      font-family: "Outfit", sans-serif;
+      font-weight: 800;
+      font-size: clamp(1.3rem, 3vw, 2rem);
+      color: #160c1f;
+      letter-spacing: 0.04em;
+      transform: scale(0.92);
+      transition: transform 0.3s ease;
+    }
+
+    .warp-overlay.active .warp-label {
+      transform: scale(1.04);
+    }
+
+    /* Connect Modal (shown only if permanent invite link placeholder hasn't been replaced yet) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 220;
+      background: rgba(8, 5, 14, 0.74);
+      backdrop-filter: blur(10px);
+      display: none;
+      place-items: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: grid;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 470px;
+      border-radius: 26px;
+      padding: 28px;
+      background: linear-gradient(160deg, rgba(35, 22, 52, 0.96), rgba(16, 11, 25, 0.98));
+      border: 1px solid rgba(255, 182, 193, 0.32);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65);
+    }
+
+    .modal h3 {
+      font-family: "Outfit", sans-serif;
+      font-size: 1.45rem;
+      margin-bottom: 8px;
+    }
+
+    .modal p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .modal input {
+      width: 100%;
+      padding: 12px 15px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--white);
+      font-size: 0.9rem;
+      margin-bottom: 14px;
+      outline: none;
+    }
+
+    .modal input:focus {
+      border-color: var(--pink);
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      z-index: 250;
+      padding: 11px 18px;
+      border-radius: var(--radius-pill);
+      background: rgba(24, 16, 38, 0.92);
+      border: 1px solid rgba(255, 182, 193, 0.42);
+      color: var(--pink-bright);
+      font-size: 0.85rem;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      backdrop-filter: blur(14px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .nav-links { display: none; }
+      .mobile-toggle { display: grid; }
+      .portal-grid { grid-template-columns: 1fr 1fr; }
+      .features-grid { grid-template-columns: 1fr 1fr; }
+      .about-grid, .split-grid, .rules-layout { grid-template-columns: 1fr; }
+      .hero-dock {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        text-align: center;
+      }
+      .dock-text p { margin: 0 auto; }
+      .slide-dots, .dock-actions { justify-content: center; }
+      .badge-left, .badge-right { display: none; }
+    }
+
+    @media (max-width: 620px) {
+      .navbar { padding: 6px 8px 6px 12px; height: 56px; }
+      .brand-tag { display: none; }
+      .btn-primary { padding: 9px 16px; font-size: 0.82rem; }
+      .portal-grid, .features-grid { grid-template-columns: 1fr; }
+      .stats-stack { grid-template-columns: 1fr; }
+      .stat-tile.wide { grid-column: span 1; flex-direction: column; align-items: flex-start; }
+      section { padding: 68px 0; }
+      .hero { padding-top: 90px; }
+      .hero-stage { min-height: 320px; }
+    }
+
+    /* Mobile Dropdown Menu */
+    .mobile-menu {
+      position: fixed;
+      top: 84px;
+      left: 20px;
+      right: 20px;
+      z-index: 99;
+      padding: 16px;
+      border-radius: 22px;
+      background: rgba(18, 12, 28, 0.94);
+      border: 1px solid rgba(255, 182, 193, 0.24);
+      backdrop-filter: blur(22px);
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      text-decoration: none;
+      color: var(--white);
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+    .mobile-menu a:hover {
+      background: rgba(255, 182, 193, 0.12);
+      color: var(--pink-bright);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="scroll-bar" id="scrollBar"></div>
+
+  <!-- Subtle falling ambient streaks -->
+  <div class="ambient-streaks" aria-hidden="true">
+    <span class="streak" style="left:9%;  --dur:11s; --delay:-2s;"></span>
+    <span class="streak" style="left:21%; --dur:14s; --delay:-6s;"></span>
+    <span class="streak" style="left:36%; --dur:10s; --delay:-1s;"></span>
+    <span class="streak" style="left:58%; --dur:13s; --delay:-8s;"></span>
+    <span class="streak" style="left:74%; --dur:12s; --delay:-4s;"></span>
+    <span class="streak" style="left:89%; --dur:15s; --delay:-9s;"></span>
+  </div>
+
+  <!-- Floating Glass Pill Navigation -->
+  <div class="nav-wrap">
+    <nav class="navbar" id="navbar">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 21s-6.8-4.35-9.2-8.2C.9 9.75 2.1 5.6 5.9 4.5c2.25-.65 4.45.25 6.1 2.05 1.65-1.8 3.85-2.7 6.1-2.05 3.8 1.1 5 5.25 3.1 8.3C18.8 16.65 12 21 12 21z"/></svg>
+        </span>
+        <span>Soulmates Hub™</span>
+        <span class="brand-tag">SOUL 🌿</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#portal">Channels</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#support">Support</a></li>
+        <li><a href="#rules">Rules</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="copyNavBtn" title="Copy Server ID" aria-label="Copy Server ID">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        </button>
+        <button class="btn-primary join-trigger" data-target="invite">
+          Join Discord
+        </button>
+        <button class="icon-btn mobile-toggle" id="mobileToggle" aria-label="Toggle Menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#portal">Quick Channels</a>
+    <a href="#features">Features</a>
+    <a href="#about">About Us</a>
+    <a href="#support">Support &amp; SOUL Tag</a>
+    <a href="#rules">Server Rules</a>
+  </div>
+
+  <!-- HERO SECTION -->
+  <header class="hero" id="top">
+    <div class="hero-top-pill">
+      <span class="live-dot"></span>
+      <span>Community Server • ~165–204+ Members • 18 Boosts</span>
+    </div>
+
+    <div class="hero-stage">
+      <div class="hero-wordmark-wrap">
+        <div class="hero-wordmark" id="heroWordmark">SOULMATES</div>
+        <div class="hero-sub-brand" id="heroSubBrand">HUB™ • GAMING • MUSIC • CHILL • DATING • GIVEAWAYS</div>
+      </div>
+
+      <div class="hero-3d-wrap" aria-hidden="true">
+        <canvas id="heroCanvas" width="900" height="680"></canvas>
+      </div>
+
+      <div class="float-badge badge-left">
+        <span class="badge-icon">🎮</span>
+        <div>
+          <strong>Gaming • Music • Chill</strong>
+          <span class="badge-sub">Cozy Voice &amp; Squad Vibes</span>
+        </div>
+      </div>
+
+      <div class="float-badge badge-right">
+        <span class="badge-icon">🌿</span>
+        <div>
+          <strong>Tag: SOUL</strong>
+          <span class="badge-sub">18 Server Boosts • Safe Space</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Floating Glass Control Bar -->
+    <div class="hero-dock">
+      <div class="dock-text">
+        <h1 id="slideTitle">Soulmates Hub™</h1>
+        <div class="dock-pills" id="slideMeta">Gaming • Music • Chill • Dating • Giveaways</div>
+        <p id="slideDesc">A cozy corner of the internet to chat, vibe, game, and meet your Soulmates. 🤍</p>
+      </div>
+
+      <div class="slide-dots" role="tablist" aria-label="Hero highlights">
+        <button class="dot active" data-slide="0" aria-label="Soulmates slide"></button>
+        <button class="dot" data-slide="1" aria-label="Gaming slide"></button>
+        <button class="dot" data-slide="2" aria-label="VoiceMaster slide"></button>
+        <button class="dot" data-slide="3" aria-label="Giveaways slide"></button>
+      </div>
+
+      <div class="dock-actions">
+        <button class="btn-secondary join-trigger" data-target="main">Main Chat</button>
+        <button class="btn-primary join-trigger" data-target="invite">
+          Connect to DC
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- QUICK DISCORD TELEPORT PORTAL -->
+  <section id="portal">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="section-kicker">Instant Teleport</span>
+          <h2 class="section-title">Tap &amp; land in Discord</h2>
+          <p class="section-sub">Seedha server ya apne favorite channel mein jump karo — ek click aur connect.</p>
+        </div>
+        <button class="btn-secondary join-trigger" data-target="invite">Open Server Invite ↗</button>
+      </div>
+
+      <div class="portal-grid">
+        <button class="portal-card featured tilt reveal join-trigger" data-target="invite" type="button">
+          <div class="portal-top">
+            <span class="portal-emoji">🚀</span>
+            <span class="portal-arrow">↗</span>
+          </div>
+          <div class="portal-meta">
+            <h3>Join Soulmates Hub™</h3>
+            <p>Direct teleport to our permanent Discord invite link &amp; start vibing.</p>
+          </div>
+        </button>
+
+        <a class="portal-card tilt reveal join-trigger" data-target="main" href="https://discord.com/channels/1557416807177134182/1585672904882786354" target="_blank" rel="noopener">
+          <div class="portal-top">
+            <span class="portal-emoji">💬</span>
+            <span class="portal-arrow">↗</span>
+          </div>
+          <div class="portal-meta">
+            <h3>Main Chat</h3>
+            <p>Jump straight into the daily conversations &amp; chill lounge.</p>
+          </div>
+        </a>
+
+        <a class="portal-card tilt reveal join-trigger" data-target="roles" href="https://discord.com/channels/1557416807177134182/1585670916736688208" target="_blank" rel="noopener">
+          <div class="portal-top">
+            <span class="portal-emoji">✨</span>
+            <span class="portal-arrow">↗</span>
+          </div>
+          <div class="portal-meta">
+            <h3>Self Roles</h3>
+            <p>Pick your colors, games, and vibe roles to personalize your profile.</p>
+          </div>
+        </a>
+
+        <a class="portal-card tilt reveal join-trigger" data-target="rules" href="https://discord.com/channels/1557416807177134182/1585670866874662973" target="_blank" rel="noopener">
+          <div class="portal-top">
+            <span class="portal-emoji">📜</span>
+            <span class="portal-arrow">↗</span>
+          </div>
+          <div class="portal-meta">
+            <h3>Rules</h3>
+            <p>Quick read so everyone keeps the cozy, non-toxic energy alive.</p>
+          </div>
+        </a>
+      </div>
+
+      <div class="server-id-strip reveal">
+        <span>Discord Server ID: <code id="serverIdText">1557416807177134182</code></span>
+        <button class="btn-secondary" id="copyIdBtn" style="padding: 8px 14px; font-size: 0.8rem;">Copy Server ID</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- KEY FEATURES -->
+  <section id="features">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="section-kicker">What's Inside</span>
+          <h2 class="section-title">Everything you need to vibe</h2>
+          <p class="section-sub">Gaming squads se lekar custom private VCs aur regular giveaways tak — sab ek cozy jagah.</p>
+        </div>
+      </div>
+
+      <div class="features-grid">
+        <article class="feature-card tilt reveal" style="--card-bg: radial-gradient(circle at 85% 15%, rgba(255,182,193,0.22), transparent 55%), linear-gradient(160deg, #27163b, #120d1d);">
+          <div class="feature-art">
+            <span class="feature-badge-3d">🎮</span>
+            <span class="feature-num">01</span>
+          </div>
+          <div class="feature-glass">
+            <h3>Gaming &amp; Chill</h3>
+            <p>Dedicated chat aur voice channels apni squad ke saath khelne aur vibe karne ke liye.</p>
+          </div>
+        </article>
+
+        <article class="feature-card tilt reveal" style="--card-bg: radial-gradient(circle at 85% 15%, rgba(185,131,255,0.24), transparent 55%), linear-gradient(160deg, #201538, #120d1d);">
+          <div class="feature-art">
+            <span class="feature-badge-3d">🎙️</span>
+            <span class="feature-num">02</span>
+          </div>
+          <div class="feature-glass">
+            <h3>VoiceMaster (Join to Create)</h3>
+            <p>Apna khud ka private VC banao aur controls se lock, unlock, rename ya limit karo.</p>
+          </div>
+        </article>
+
+        <article class="feature-card tilt reveal" style="--card-bg: radial-gradient(circle at 85% 15%, rgba(255,127,163,0.24), transparent 55%), linear-gradient(160deg, #2d1634, #120d1d);">
+          <div class="feature-art">
+            <span class="feature-badge-3d">⭐</span>
+            <span class="feature-num">03</span>
+          </div>
+          <div class="feature-glass">
+            <h3>Leveling System</h3>
+            <p>Active chatting aur VC ke liye levels aur rewards.</p>
+          </div>
+        </article>
+
+        <article class="feature-card tilt reveal" style="--card-bg: radial-gradient(circle at 85% 15%, rgba(255,214,224,0.22), transparent 55%), linear-gradient(160deg, #26163a, #120d1d);">
+          <div class="feature-art">
+            <span class="feature-badge-3d">🎁</span>
+            <span class="feature-num">04</span>
+          </div>
+          <div class="feature-glass">
+            <h3>Giveaways &amp; Events</h3>
+            <p>Regular giveaways aur fun community events.</p>
+          </div>
+        </article>
+
+        <article class="feature-card tilt reveal" style="--card-bg: radial-gradient(circle at 85% 15%, rgba(173,130,255,0.24), transparent 55%), linear-gradient(160deg, #1d1435, #120d1d);">
+          <div class="feature-art">
+            <span class="feature-badge-3d">🎫</span>
+            <span class="feature-num">05</span>
+          </div>
+          <div class="feature-glass">
+            <h3>24/7 Ticket Support</h3>
+            <p>General help, partnerships, giveaway claims, aur reports ke liye private ticket system.</p>
+          </div>
+        </article>
+
+        <article class="feature-card tilt reveal" style="--card-bg: radial-gradient(circle at 85% 15%, rgba(255,182,193,0.28), transparent 55%), linear-gradient(160deg, #2a1738, #120d1d);">
+          <div class="feature-art">
+            <span class="feature-badge-3d">🌿</span>
+            <span class="feature-num">06</span>
+          </div>
+          <div class="feature-glass">
+            <h3>Official SOUL Tag</h3>
+            <p>Apne Discord profile ke aage SOUL tag laga kar family ko represent karo.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT & STATS -->
+  <section id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="bento-card pink-tint reveal">
+          <span class="section-kicker">About Us</span>
+          <h2 class="section-title" style="font-size: clamp(1.9rem, 3.6vw, 2.8rem);">Cozy vibes. Real friends. Your people.</h2>
+          <p class="about-copy">
+            Soulmates Hub™ ek friendly aur aesthetic community server hai jahan log gaming, music, chill voice chats, aur naye dost banane ke liye aate hain. Safe, non-toxic, aur cozy environment hamari top priority hai.
+          </p>
+
+          <div class="owner-row">
+            <div class="owner-info">
+              <div class="owner-avatar">S</div>
+              <div>
+                <div style="font-weight:700; font-family:'Space Grotesk', sans-serif;">Satyam</div>
+                <div style="font-size:0.84rem; color:var(--pink-bright);">Founder / Owner • @! 么Satyam</div>
+              </div>
+            </div>
+            <button class="btn-primary join-trigger" data-target="invite">Meet the Community</button>
+          </div>
+        </div>
+
+        <div class="stats-stack reveal">
+          <div class="stat-tile">
+            <div class="stat-val">165–204+</div>
+            <div class="stat-label">Active Members</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-val">18</div>
+            <div class="stat-label">Server Boosts ✨</div>
+          </div>
+          <div class="stat-tile wide">
+            <div>
+              <div class="stat-val" style="font-size: 1.55rem;">Community Server</div>
+              <div class="stat-label">Gaming • Music • Chill • Dating • Giveaways</div>
+            </div>
+            <span class="brand-tag" style="font-size:0.8rem; padding:7px 14px;">SOUL 🌿</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DUAL HIGHLIGHT: SOUL TAG & SUPPORT OPTIONS -->
+  <section id="support" style="padding-top: 24px;">
+    <div class="container">
+      <div class="split-grid">
+        <div class="bento-card pink-tint reveal">
+          <span class="section-kicker">Server Tag</span>
+          <h2 class="section-title" style="font-size: clamp(1.7rem, 3vw, 2.35rem);">Rep the family everywhere</h2>
+          <p class="section-sub" style="margin-top: 10px;">
+            Apne Discord profile ke aage official <strong>SOUL 🌿</strong> tag lagao aur Soulmates Hub™ squad ke saath gaming, music aur chill moments share karo.
+          </p>
+          <div class="soul-tag-3d">
+            <div class="soul-tag-plate">SOUL 🌿</div>
+          </div>
+        </div>
+
+        <div class="bento-card reveal">
+          <span class="section-kicker">24/7 Support Options</span>
+          <h2 class="section-title" style="font-size: clamp(1.7rem, 3vw, 2.35rem);">Always here to help</h2>
+          <p class="section-sub" style="margin-top: 10px;">
+            Kisi bhi help ke liye Discord par private ticket open karo — hamari team ready hai.
+          </p>
+          <div class="chip-list">
+            <span class="chip">💬 General Support</span>
+            <span class="chip">🤝 Partnership</span>
+            <span class="chip">🎁 Giveaway Claim</span>
+            <span class="chip">🛡️ Report a Member</span>
+            <span class="chip">📝 Staff Application</span>
+          </div>
+          <div style="margin-top: 24px;">
+            <button class="btn-secondary join-trigger" data-target="invite">Open Ticket on Discord ↗</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RULES & FINAL CONNECT CTA -->
+  <section id="rules">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="section-kicker">Server Rules</span>
+          <h2 class="section-title">Keep it cozy &amp; kind</h2>
+        </div>
+      </div>
+
+      <div class="rules-layout">
+        <div class="rules-list reveal">
+          <div class="rule-row">
+            <span class="rule-index">01</span>
+            <span class="rule-text">Ek doosre ki respect karo — koi toxicity, harassment, ya spam nahi.</span>
+          </div>
+          <div class="rule-row">
+            <span class="rule-index">02</span>
+            <span class="rule-text">Sahi channels ka use karo aur VC mein friendly vibe rakho.</span>
+          </div>
+          <div class="rule-row">
+            <span class="rule-index">03</span>
+            <span class="rule-text">Kisi bhi issue ya member report ke liye Support Ticket open karo.</span>
+          </div>
+          <div class="rule-row">
+            <span class="rule-index">04</span>
+            <span class="rule-text">Discord Terms of Service follow karo.</span>
+          </div>
+        </div>
+
+        <div class="discord-cta-card reveal">
+          <span class="section-kicker" style="margin-bottom:8px;">Ready to join?</span>
+          <h3>Step into Soulmates Hub™</h3>
+          <p>Gaming • Music • Chill • Dating • Giveaways. One click takes you straight to our Discord server.</p>
+          <div class="cta-row">
+            <button class="btn-primary join-trigger" data-target="invite">Join Discord Now ↗</button>
+            <a class="btn-secondary join-trigger" data-target="rules" href="https://discord.com/channels/1557416807177134182/1585670866874662973" target="_blank" rel="noopener">View Rules</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026 <strong style="color:#fff;">Soulmates Hub™</strong> • SOUL 🌿 • Owned by Satyam (@! 么Satyam)</div>
+      <div style="display:flex; gap:18px; flex-wrap:wrap;">
+        <a href="https://discord.com/channels/1557416807177134182/1585670866874662973" target="_blank" rel="noopener" style="color:inherit; text-decoration:none;">Rules</a>
+        <a href="https://discord.com/channels/1557416807177134182/1585672904882786354" target="_blank" rel="noopener" style="color:inherit; text-decoration:none;">Main Chat</a>
+        <a href="https://discord.com/channels/1557416807177134182/1585670916736688208" target="_blank" rel="noopener" style="color:inherit; text-decoration:none;">Self Roles</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Subtle Teleport Warp Effect -->
+  <div class="warp-overlay" id="warpOverlay" aria-hidden="true">
+    <div class="warp-label">Teleporting to Discord...</div>
+  </div>
+
+  <!-- Invite Link Setup Modal (only appears if INVITE_LINK is still the placeholder) -->
+  <div class="modal-backdrop" id="inviteModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <h3 id="modalTitle">Connect to Soulmates Hub™</h3>
+      <p>
+        Apna permanent Discord invite link yahan paste karo aur seedha connect ho jao (permanent setup ke liye file ke top script mein <code>INVITE_LINK</code> update kar dena).
+      </p>
+      <input type="url" id="customInviteInput" placeholder="https://discord.gg/your-invite-code" />
+      <div class="modal-actions">
+        <button class="btn-secondary" id="closeModalBtn" type="button">Close</button>
+        <button class="btn-secondary" id="openMainInsteadBtn" type="button">Open Main Chat</button>
+        <button class="btn-primary" id="saveAndGoBtn" type="button">Connect ↗</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Copied!</div>
+
+  <script>
+    // =========================================================================
+    //  DISCORD CONFIGURATION — Bas yahan apna permanent invite link paste karo!
+    // =========================================================================
+    const DISCORD_CONFIG = {
+      INVITE_LINK: "https://discord.gg/PahpSQ3Un",
+      SERVER_ID: "1557416807177134182",
+      RULES_URL: "https://discord.com/channels/1557416807177134182/1585670866874662973",
+      MAIN_CHAT_URL: "https://discord.com/channels/1557416807177134182/1585672904882786354",
+      SELF_ROLES_URL: "https://discord.com/channels/1557416807177134182/1585670916736688208"
+    };
+
+    const isPlaceholderInvite = (url) => !url || url.includes("YOUR_INVITE_CODE");
+
+    // Get invite link (falls back to saved local test link if user entered one in modal)
+    function getActiveInvite() {
+      if (!isPlaceholderInvite(DISCORD_CONFIG.INVITE_LINK)) {
+        return DISCORD_CONFIG.INVITE_LINK;
+      }
+      const saved = localStorage.getItem("soulmates_invite_link");
+      return saved && saved.startsWith("http") ? saved : "";
+    }
+
+    // Toast notification
+    const toast = document.getElementById("toast");
+    let toastTimer;
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
+    }
+
+    // Copy Server ID
+    async function copyServerId() {
+      try {
+        await navigator.clipboard.writeText(DISCORD_CONFIG.SERVER_ID);
+        showToast("Server ID copied: " + DISCORD_CONFIG.SERVER_ID);
+      } catch {
+        showToast("Server ID: " + DISCORD_CONFIG.SERVER_ID);
+      }
+    }
+    document.getElementById("copyIdBtn").addEventListener("click", copyServerId);
+    document.getElementById("copyNavBtn").addEventListener("click", copyServerId);
+
+    // Teleport animation & redirect to Discord
+    const warp = document.getElementById("warpOverlay");
+    function teleportTo(url) {
+      warp.classList.add("active");
+      setTimeout(() => {
+        window.open(url, "_blank", "noopener,noreferrer");
+        setTimeout(() => warp.classList.remove("active"), 380);
+      }, 420);
+    }
+
+    // Modal handling
+    const modal = document.getElementById("inviteModal");
+    const customInput = document.getElementById("customInviteInput");
+    document.getElementById("closeModalBtn").addEventListener("click", () => modal.classList.remove("open"));
+    modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("open"); });
+
+    document.getElementById("openMainInsteadBtn").addEventListener("click", () => {
+      modal.classList.remove("open");
+      teleportTo(DISCORD_CONFIG.MAIN_CHAT_URL);
+    });
+
+    document.getElementById("saveAndGoBtn").addEventListener("click", () => {
+      const val = customInput.value.trim();
+      if (!val || (!val.includes("discord.gg/") && !val.includes("discord.com/"))) {
+        showToast("Please enter a valid Discord invite link");
+        customInput.focus();
+        return;
+      }
+      const normalized = val.startsWith("http") ? val : "https://" + val;
+      localStorage.setItem("soulmates_invite_link", normalized);
+      modal.classList.remove("open");
+      teleportTo(normalized);
+    });
+
+    // Attach teleport trigger to all join buttons & channel links
+    document.querySelectorAll(".join-trigger").forEach((el) => {
+      el.addEventListener("click", (e) => {
+        const target = el.dataset.target;
+        e.preventDefault();
+        if (target === "main") return teleportTo(DISCORD_CONFIG.MAIN_CHAT_URL);
+        if (target === "rules") return teleportTo(DISCORD_CONFIG.RULES_URL);
+        if (target === "roles") return teleportTo(DISCORD_CONFIG.SELF_ROLES_URL);
+        const invite = getActiveInvite();
+        if (invite) {
+          teleportTo(invite);
+        } else {
+          modal.classList.add("open");
+          customInput.focus();
+        }
+      });
+    });
+
+    // Mobile Menu
+    const mobileToggle = document.getElementById("mobileToggle");
+    const mobileMenu = document.getElementById("mobileMenu");
+    mobileToggle.addEventListener("click", () => mobileMenu.classList.toggle("open"));
+    mobileMenu.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => mobileMenu.classList.remove("open")));
+
+    // Scroll progress bar + Navbar state
+    const scrollBar = document.getElementById("scrollBar");
+    const navbar = document.getElementById("navbar");
+    window.addEventListener("scroll", () => {
+      const doc = document.documentElement;
+      const pct = (doc.scrollTop / (doc.scrollHeight - doc.clientHeight || 1)) * 100;
+      scrollBar.style.width = pct + "%";
+      navbar.classList.toggle("scrolled", window.scrollY > 36);
+    }, { passive: true });
+
+    // Subtle Scroll Reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.14 });
+    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+
+    // Hero Wordmark Carousel (inspired by the video's bold rotating hero)
+    const slides = [
+      {
+        word: "SOULMATES",
+        sub: "HUB™ • GAMING • MUSIC • CHILL • DATING • GIVEAWAYS",
+        title: "Soulmates Hub™",
+        meta: "Gaming • Music • Chill • Dating • Giveaways",
+        desc: "A cozy corner of the internet to chat, vibe, game, and meet your Soulmates. 🤍"
+      },
+      {
+        word: "GAMING",
+        sub: "SOULMATES HUB™ • SQUAD & LOUNGE",
+        title: "Drop in with your squad",
+        meta: "Voice & Text Channels • Community Events",
+        desc: "Dedicated chat aur voice channels apni squad ke saath khelne aur vibe karne ke liye."
+      },
+      {
+        word: "VOICES",
+        sub: "SOULMATES HUB™ • VOICEMASTER",
+        title: "VoiceMaster — Join to Create",
+        meta: "Lock • Unlock • Rename • Limit",
+        desc: "Apna khud ka private VC banao aur controls se lock, unlock, rename ya limit karo."
+      },
+      {
+        word: "EVENTS",
+        sub: "SOULMATES HUB™ • REWARDS",
+        title: "Giveaways, Levels & Rewards",
+        meta: "Active Chatting • VC Rewards • Official SOUL Tag",
+        desc: "Regular giveaways, active leveling rewards, aur non-toxic late-night community events."
+      }
+    ];
+
+    const wordEl = document.getElementById("heroWordmark");
+    const subBrandEl = document.getElementById("heroSubBrand");
+    const titleEl = document.getElementById("slideTitle");
+    const metaEl = document.getElementById("slideMeta");
+    const descEl = document.getElementById("slideDesc");
+    const dotBtns = document.querySelectorAll(".dot");
+    let currentSlide = 0;
+    let slideTimer;
+
+    function fitWordmark() {
+      const stage = document.querySelector(".hero-stage");
+      if (!stage) return;
+      const targetW = stage.clientWidth * 0.92;
+      let size = Math.min(130, Math.max(32, window.innerWidth * 0.1));
+      wordEl.style.fontSize = size + "px";
+      const measured = wordEl.scrollWidth || 1;
+      if (measured > 0) {
+        size = Math.min(120, Math.max(30, size * (targetW / measured)));
+        wordEl.style.fontSize = size.toFixed(1) + "px";
+      }
+    }
+
+    function setSlide(idx) {
+      currentSlide = idx;
+      dotBtns.forEach((d, i) => d.classList.toggle("active", i === idx));
+      wordEl.classList.add("switching");
+      setTimeout(() => {
+        wordEl.textContent = slides[idx].word;
+        subBrandEl.textContent = slides[idx].sub;
+        titleEl.textContent = slides[idx].title;
+        metaEl.textContent = slides[idx].meta;
+        descEl.textContent = slides[idx].desc;
+        fitWordmark();
+        wordEl.classList.remove("switching");
+      }, 240);
+    }
+
+    window.addEventListener("resize", fitWordmark, { passive: true });
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(fitWordmark);
+    }
+    fitWordmark();
+
+    function restartSlides() {
+      clearInterval(slideTimer);
+      slideTimer = setInterval(() => setSlide((currentSlide + 1) % slides.length), 5200);
+    }
+
+    dotBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        setSlide(Number(btn.dataset.slide));
+        restartSlides();
+      });
+    });
+    restartSlides();
+
+    // Subtle 3D Tilt effect on cards (desktop pointer)
+    document.querySelectorAll(".tilt").forEach((card) => {
+      card.addEventListener("mousemove", (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width;
+        const y = (e.clientY - rect.top) / rect.height;
+        const rotX = (0.5 - y) * 9;
+        const rotY = (x - 0.5) * 11;
+        card.style.setProperty("--mx", x * 100 + "%");
+        card.style.setProperty("--my", y * 100 + "%");
+        card.style.transform = `perspective(900px) rotateX(${rotX}deg) rotateY(${rotY}deg) translateY(-4px)`;
+      });
+      card.addEventListener("mouseleave", () => {
+        card.style.transform = "";
+      });
+    });
+
+    // =========================================================================
+    //  HERO 3D CENTERPIECE — Lightweight pure Canvas 3D crystal & orbit rings
+    //  No external 3D library needed, silky 60fps, reacts gently to mouse.
+    // =========================================================================
+    const canvas = document.getElementById("heroCanvas");
+    const ctx = canvas.getContext("2d");
+    let mx = 0, my = 0, tx = 0, ty = 0;
+
+    window.addEventListener("mousemove", (e) => {
+      tx = (e.clientX / window.innerWidth - 0.5) * 2;
+      ty = (e.clientY / window.innerHeight - 0.5) * 2;
+    }, { passive: true });
+
+    // Generate 3D faceted crystal heart-gem geometry
+    const verts = [];
+    const faces = [];
+    const rings = 32;
+    function heartXY(t, scale = 1) {
+      const x = 16 * Math.pow(Math.sin(t), 3);
+      const y = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+      return [x * scale * 0.088, y * scale * 0.088];
+    }
+
+    // Center front & back apexes
+    verts.push([0, 0.05, 0.68]);  // 0: front peak
+    verts.push([0, 0.05, -0.68]); // 1: back peak
+
+    // Outer bevel loop (2..2+rings-1)
+    for (let i = 0; i < rings; i++) {
+      const t = (i / rings) * Math.PI * 2;
+      const [hx, hy] = heartXY(t, 1.0);
+      verts.push([hx, hy, 0]);
+    }
+    // Mid raised loop front & back
+    const midFrontStart = 2 + rings;
+    const midBackStart = 2 + rings * 2;
+    for (let i = 0; i < rings; i++) {
+      const t = (i / rings) * Math.PI * 2;
+      const [hx, hy] = heartXY(t, 0.6);
+      verts.push([hx, hy, 0.42]);
+    }
+    for (let i = 0; i < rings; i++) {
+      const t = (i / rings) * Math.PI * 2;
+      const [hx, hy] = heartXY(t, 0.6);
+      verts.push([hx, hy, -0.42]);
+    }
+
+    for (let i = 0; i < rings; i++) {
+      const ni = (i + 1) % rings;
+      const o1 = 2 + i, o2 = 2 + ni;
+      const f1 = midFrontStart + i, f2 = midFrontStart + ni;
+      const b1 = midBackStart + i, b2 = midBackStart + ni;
+      // Front facets
+      faces.push([0, f1, f2]);
+      faces.push([f1, o1, o2, f2]);
+      // Back facets
+      faces.push([1, b2, b1]);
+      faces.push([b2, o2, o1, b1]);
+    }
+
+    // Orbiting particles
+    const orbitParticles = Array.from({ length: 42 }, (_, i) => ({
+      angle: (i / 42) * Math.PI * 2,
+      radius: 1.78 + Math.random() * 0.65,
+      yOff: (Math.random() - 0.5) * 0.9,
+      size: 1.6 + Math.random() * 2.6,
+      speed: 0.28 + Math.random() * 0.25,
+      pink: i % 2 === 0
+    }));
+
+    function rotatePoint(p, rx, ry) {
+      let [x, y, z] = p;
+      // Y rotation
+      const cy = Math.cos(ry), sy = Math.sin(ry);
+      const x1 = x * cy - z * sy;
+      const z1 = x * sy + z * cy;
+      // X rotation
+      const cx = Math.cos(rx), sx = Math.sin(rx);
+      const y2 = y * cx - z1 * sx;
+      const z2 = y * sx + z1 * cx;
+      return [x1, y2, z2];
+    }
+
+    function project(p, W, H, scale) {
+      const fov = 5.2;
+      const z = p[2] + fov;
+      const factor = scale / z;
+      return [W / 2 + p[0] * factor, H / 2 + p[1] * factor, p[2]];
+    }
+
+    let t = 0;
+    function render3D() {
+      t += 0.012;
+      mx += (tx - mx) * 0.06;
+      my += (ty - my) * 0.06;
+
+      const W = canvas.width;
+      const H = canvas.height;
+      const scale = Math.min(W, H) * 1.18;
+      ctx.clearRect(0, 0, W, H);
+
+      // Soft radial aura behind the crystal heart
+      const aura = ctx.createRadialGradient(W / 2, H / 2, 20, W / 2, H / 2, 290);
+      aura.addColorStop(0, "rgba(255, 182, 193, 0.36)");
+      aura.addColorStop(0.45, "rgba(185, 131, 255, 0.18)");
+      aura.addColorStop(1, "rgba(185, 131, 255, 0)");
+      ctx.fillStyle = aura;
+      ctx.fillRect(0, 0, W, H);
+
+      const rx = -0.18 + Math.sin(t * 0.7) * 0.12 - my * 0.28;
+      const ry = Math.sin(t * 0.6) * 0.55 + t * 0.35 + mx * 0.45;
+      const floatY = Math.sin(t * 1.3) * 0.09;
+
+      // Back orbit ring arc
+      const ringDraw = (front) => {
+        ctx.beginPath();
+        let started = false;
+        for (let i = 0; i <= 90; i++) {
+          const a = (i / 90) * Math.PI * 2;
+          const pt = rotatePoint([Math.cos(a) * 2.15, Math.sin(a) * 0.42, Math.sin(a) * 1.9], 0.35 + my * 0.12, -0.25 + mx * 0.18);
+          if ((front && pt[2] < 0) || (!front && pt[2] >= 0)) { started = false; continue; }
+          const [sx, sy] = project([pt[0], pt[1] + floatY, pt[2]], W, H, scale);
+          if (!started) { ctx.moveTo(sx, sy); started = true; }
+          else ctx.lineTo(sx, sy);
+        }
+        ctx.strokeStyle = front ? "rgba(255, 196, 210, 0.55)" : "rgba(185, 131, 255, 0.25)";
+        ctx.lineWidth = front ? 2.4 : 1.6;
+        ctx.stroke();
+      };
+
+      // Back particles
+      orbitParticles.forEach((p) => {
+        const a = p.angle + t * p.speed;
+        const rp = rotatePoint([Math.cos(a) * p.radius, p.yOff + Math.sin(a * 2) * 0.12, Math.sin(a) * p.radius], 0.25, 0.2 + mx * 0.2);
+        if (rp[2] < 0) {
+          const [sx, sy] = project([rp[0], rp[1] + floatY, rp[2]], W, H, scale);
+          ctx.beginPath();
+          ctx.arc(sx, sy, p.size, 0, Math.PI * 2);
+          ctx.fillStyle = p.pink ? "rgba(255, 182, 193, 0.5)" : "rgba(205, 165, 255, 0.45)";
+          ctx.fill();
+        }
+      });
+
+      ringDraw(false);
+
+      // Transform crystal heart vertices
+      const transformed = verts.map((v) => {
+        const r = rotatePoint(v, rx, ry);
+        return [r[0], r[1] + floatY, r[2]];
+      });
+
+      // Painter's algorithm sort
+      const sorted = faces.map((f) => {
+        const pts = f.map((i) => transformed[i]);
+        const avgZ = pts.reduce((s, p) => s + p[2], 0) / pts.length;
+        // Normal for crisp specular lighting
+        const ux = pts[1][0] - pts[0][0], uy = pts[1][1] - pts[0][1], uz = pts[1][2] - pts[0][2];
+        const vx = pts[2][0] - pts[0][0], vy = pts[2][1] - pts[0][1], vz = pts[2][2] - pts[0][2];
+        let nx = uy * vz - uz * vy;
+        let ny = uz * vx - ux * vz;
+        let nz = ux * vy - uy * vx;
+        const len = Math.hypot(nx, ny, nz) || 1;
+        nx /= len; ny /= len; nz /= len;
+        return { f, pts, avgZ, nx, ny, nz };
+      }).sort((a, b) => a.avgZ - b.avgZ);
+
+      sorted.forEach(({ pts, nx, ny, nz }) => {
+        const light = Math.max(0, nx * -0.45 + ny * -0.65 + nz * 0.62);
+        const rim = Math.pow(1 - Math.abs(nz), 1.8);
+        const r = Math.min(255, Math.round(165 + light * 90 + rim * 45));
+        const g = Math.min(255, Math.round(108 + light * 95 + rim * 40));
+        const b = Math.min(255, Math.round(170 + light * 80 + rim * 70));
+        const alpha = 0.56 + light * 0.34;
+
+        ctx.beginPath();
+        pts.forEach((p, i) => {
+          const [sx, sy] = project(p, W, H, scale);
+          if (i === 0) ctx.moveTo(sx, sy);
+          else ctx.lineTo(sx, sy);
+        });
+        ctx.closePath();
+        ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${alpha.toFixed(2)})`;
+        ctx.fill();
+        ctx.strokeStyle = `rgba(255, 224, 232, ${(0.12 + light * 0.25).toFixed(2)})`;
+        ctx.lineWidth = 0.9;
+        ctx.stroke();
+      });
+
+      ringDraw(true);
+
+      // Front particles
+      orbitParticles.forEach((p) => {
+        const a = p.angle + t * p.speed;
+        const rp = rotatePoint([Math.cos(a) * p.radius, p.yOff + Math.sin(a * 2) * 0.12, Math.sin(a) * p.radius], 0.25, 0.2 + mx * 0.2);
+        if (rp[2] >= 0) {
+          const [sx, sy] = project([rp[0], rp[1] + floatY, rp[2]], W, H, scale);
+          ctx.beginPath();
+          ctx.arc(sx, sy, p.size * 1.25, 0, Math.PI * 2);
+          ctx.fillStyle = p.pink ? "rgba(255, 200, 214, 0.9)" : "rgba(218, 186, 255, 0.85)";
+          ctx.fill();
+        }
+      });
+
+      requestAnimationFrame(render3D);
+    }
+
+    requestAnimationFrame(render3D);
+  </script>
+</body>
+</html>
