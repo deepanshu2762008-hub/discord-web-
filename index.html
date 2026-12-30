@@ -2713,22 +2713,50 @@
         } catch { return ""; }
       }
 
+      const SERVER_HINT = "Reviews server offline hai. Project folder me 'npm start' chalao aur http://localhost:3000 kholo.";
+
+      // Never allow an object to become "[object Object]" in the UI.
+      function asMessage(value) {
+        if (typeof value === "string") return value.trim();
+        if (value && typeof value === "object") {
+          if (typeof value.message === "string") return value.message.trim();
+          if (typeof value.error === "string") return value.error.trim();
+        }
+        return "";
+      }
+
       async function api(path, options) {
         const opts = options || {};
         const headers = { ...(opts.headers || {}) };
         if (opts.body) headers["Content-Type"] = headers["Content-Type"] || "application/json";
-        const res = await fetch(path, {
-          credentials: "same-origin",
-          method: opts.method || "GET",
-          body: opts.body,
-          headers: { Accept: "application/json", ...headers }
-        });
+        let res;
+        try {
+          res = await fetch(path, {
+            credentials: "same-origin",
+            method: opts.method || "GET",
+            body: opts.body,
+            headers: { Accept: "application/json", ...headers }
+          });
+        } catch {
+          const err = new Error(SERVER_HINT);
+          err.offline = true;
+          throw err;
+        }
+        const text = await res.text();
         let data = null;
-        try { data = await res.json(); } catch {}
+        try { data = text ? JSON.parse(text) : null; } catch { data = null; }
         if (!res.ok) {
-          const err = new Error((data && data.error) || "Something went wrong.");
+          let msg = asMessage(data && data.error) || asMessage(data && data.message);
+          if (!msg) {
+            if (res.status === 404 || res.status === 405 || res.status === 501) msg = SERVER_HINT;
+            else msg = "Request failed (" + res.status + "). Please try again.";
+          }
+          const err = new Error(msg);
           err.status = res.status;
           throw err;
+        }
+        if (!data || typeof data !== "object") {
+          throw new Error(SERVER_HINT);
         }
         return data;
       }
@@ -2822,7 +2850,7 @@
         } catch (err) {
           if (firstLoad) {
             $("reviewsEmpty").style.display = "block";
-            $("reviewsEmpty").textContent = "Reviews load nahi ho paye. Make sure the server is running (npm start).";
+            $("reviewsEmpty").textContent = asMessage(err && err.message) || SERVER_HINT;
           }
           console.error("Reviews load failed:", err);
         } finally {
@@ -2866,14 +2894,14 @@
             method: "POST",
             body: JSON.stringify({ name, rating, review: reviewText, website })
           });
-          formMsg.textContent = data.message || "Thanks! Your review was submitted.";
+          formMsg.textContent = asMessage(data.message) || "Thanks! Your review was submitted and is awaiting approval.";
           formMsg.className = "form-message success";
           form.reset();
           state.rating = 0;
           ratingValue.value = "0";
           paintStars();
         } catch (err) {
-          formMsg.textContent = err.message || "Could not submit review. Please try again.";
+          formMsg.textContent = asMessage(err && err.message) || "Could not submit review. Please try again.";
           formMsg.className = "form-message error";
         } finally {
           submitBtn.disabled = false;
