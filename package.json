@@ -1,0 +1,13 @@
+{
+  "name": "soulmates-hub",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Soulmates Hub™ landing page with ratings, reviews and admin moderation.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}

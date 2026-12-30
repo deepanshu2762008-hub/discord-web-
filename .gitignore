@@ -8,3 +8,8 @@ Thumbs.db
 
 # Screenshots / temp
 *.png
+
+# Secrets / local database
+.env
+data/
+node_modules/

@@ -38,6 +38,10 @@
       padding: 0;
     }
 
+    [hidden] {
+      display: none !important;
+    }
+
     html {
       scroll-behavior: smooth;
       background: var(--bg-base);
@@ -1201,6 +1205,464 @@
       transform: translateX(-50%) translateY(0);
     }
 
+    /* ===================== REVIEWS & RATINGS ===================== */
+    .reviews-layout {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .rating-summary-card,
+    .review-form-card,
+    .admin-card {
+      position: relative;
+      border-radius: var(--radius-xl);
+      padding: 28px;
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.025));
+      border: 1px solid rgba(255, 182, 193, 0.2);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.32);
+    }
+
+    .rating-summary-top {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+
+    .rating-avg {
+      font-family: "Outfit", sans-serif;
+      font-weight: 900;
+      font-size: 3.6rem;
+      line-height: 1;
+      background: linear-gradient(180deg, #fff, #ffd6e0 55%, #d9a7ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .stars-display,
+    .review-stars {
+      display: inline-flex;
+      gap: 3px;
+      align-items: center;
+    }
+
+    .stars-display svg { width: 18px; height: 18px; }
+    .review-stars svg { width: 16px; height: 16px; }
+
+    .star-svg {
+      fill: rgba(255, 255, 255, 0.16);
+      transition: fill 0.25s ease, transform 0.25s ease, filter 0.25s ease;
+    }
+
+    .star-svg.lit {
+      fill: #ffd27a;
+      filter: drop-shadow(0 0 8px rgba(255, 210, 122, 0.55));
+    }
+
+    .rating-count {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .rating-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .rating-bar-row {
+      display: grid;
+      grid-template-columns: 54px 1fr 48px;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .rating-bar-row .star-label {
+      color: var(--pink-bright);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .bar-track {
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--pink), var(--lavender));
+      box-shadow: 0 0 14px rgba(255, 182, 193, 0.45);
+      transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .rating-bar-row .bar-pct {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .rating-note {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-soft);
+      font-size: 0.78rem;
+      color: var(--subtle);
+    }
+
+    .review-form-card h3 {
+      font-family: "Outfit", sans-serif;
+      font-weight: 800;
+      font-size: 1.5rem;
+      margin-bottom: 4px;
+    }
+
+    .review-form-sub {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .star-input {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .star-btn {
+      background: transparent;
+      border: 0;
+      cursor: pointer;
+      padding: 2px;
+      line-height: 0;
+      border-radius: 10px;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .star-btn svg { width: 34px; height: 34px; }
+    .star-btn:hover { transform: translateY(-3px) scale(1.12); }
+    .star-btn:focus-visible { outline: 2px solid var(--pink); outline-offset: 2px; }
+    .star-btn .star-svg { fill: rgba(255, 255, 255, 0.15); }
+    .star-btn.lit .star-svg {
+      fill: #ffd27a;
+      filter: drop-shadow(0 0 10px rgba(255, 210, 122, 0.6));
+    }
+
+    .star-input-hint {
+      font-size: 0.78rem;
+      color: var(--subtle);
+      margin-bottom: 14px;
+      min-height: 18px;
+    }
+
+    .form-row { margin-bottom: 14px; }
+
+    .form-row label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--pink-bright);
+      margin-bottom: 6px;
+    }
+
+    .form-row label span { color: var(--subtle); font-weight: 400; }
+
+    .form-row input,
+    .form-row textarea,
+    .admin-login input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--white);
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .form-row textarea { resize: vertical; min-height: 106px; }
+
+    .form-row input:focus,
+    .form-row textarea:focus,
+    .admin-login input:focus {
+      border-color: var(--pink);
+      box-shadow: 0 0 0 3px rgba(255, 182, 193, 0.15);
+      background: rgba(255, 255, 255, 0.07);
+    }
+
+    .hp-field {
+      position: absolute !important;
+      left: -9999px !important;
+      width: 1px !important;
+      height: 1px !important;
+      opacity: 0 !important;
+      pointer-events: none !important;
+    }
+
+    .review-submit {
+      width: 100%;
+      justify-content: center;
+      margin-top: 4px;
+    }
+
+    .review-submit:disabled { opacity: 0.65; cursor: not-allowed; }
+
+    .form-message {
+      font-size: 0.84rem;
+      margin-top: 12px;
+      min-height: 20px;
+      color: var(--muted);
+    }
+
+    .form-message.success { color: #8cf5bb; }
+    .form-message.error { color: #ff9db3; }
+
+    .reviews-list-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 18px;
+      margin: 56px 0 22px;
+      flex-wrap: wrap;
+    }
+
+    .reviews-list-title {
+      font-family: "Outfit", sans-serif;
+      font-weight: 800;
+      font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+      letter-spacing: -0.02em;
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .review-card {
+      position: relative;
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.065), rgba(255, 255, 255, 0.025));
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+      animation: reviewIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes reviewIn {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .review-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 182, 193, 0.4);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .review-top {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      margin-bottom: 12px;
+    }
+
+    .review-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 700;
+      color: #1a0f24;
+      background: linear-gradient(135deg, var(--pink-bright), var(--lavender));
+      flex-shrink: 0;
+    }
+
+    .review-name {
+      font-weight: 600;
+      font-size: 0.92rem;
+      overflow-wrap: anywhere;
+    }
+
+    .review-date { font-size: 0.74rem; color: var(--subtle); }
+
+    .review-stars { margin-bottom: 8px; }
+
+    .review-text {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.6;
+      overflow-wrap: anywhere;
+      white-space: pre-line;
+    }
+
+    .reviews-empty {
+      padding: 30px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      border: 1px dashed rgba(255, 182, 193, 0.28);
+      border-radius: var(--radius-lg);
+      background: rgba(255, 255, 255, 0.025);
+    }
+
+    /* Admin dashboard (hidden from normal visitors) */
+    .admin-panel { padding-top: 20px; }
+    .admin-panel[hidden] { display: none; }
+
+    .admin-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .admin-login { display: flex; gap: 10px; flex-wrap: wrap; }
+    .admin-login input { flex: 1; min-width: 220px; }
+
+    .admin-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 18px 0;
+    }
+
+    .admin-stat {
+      border-radius: 16px;
+      padding: 16px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid var(--border-soft);
+    }
+
+    .admin-stat .val {
+      font-family: "Outfit", sans-serif;
+      font-weight: 800;
+      font-size: 1.6rem;
+    }
+
+    .admin-stat .lbl {
+      font-size: 0.74rem;
+      color: var(--subtle);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .admin-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0 16px; }
+
+    .admin-tab {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .admin-tab:hover { color: var(--white); border-color: rgba(255, 182, 193, 0.4); }
+    .admin-tab.active {
+      background: linear-gradient(135deg, var(--pink-bright), var(--lavender));
+      color: #1a0f24;
+      border-color: transparent;
+    }
+
+    .admin-list { display: flex; flex-direction: column; gap: 10px; }
+
+    .admin-row {
+      border-radius: 16px;
+      padding: 16px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-soft);
+      display: flex;
+      gap: 14px;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+    }
+
+    .admin-row-main { flex: 1; min-width: 240px; }
+
+    .admin-row-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+      font-size: 0.82rem;
+    }
+
+    .admin-row-review {
+      font-size: 0.88rem;
+      color: var(--muted);
+      overflow-wrap: anywhere;
+      white-space: pre-line;
+    }
+
+    .admin-row-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .admin-btn {
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--white);
+      transition: all 0.2s ease;
+    }
+
+    .admin-btn:hover { border-color: var(--pink); color: var(--pink-bright); }
+    .admin-btn.approve { border-color: rgba(140, 245, 187, 0.4); color: #8cf5bb; }
+    .admin-btn.reject { border-color: rgba(255, 157, 179, 0.4); color: #ff9db3; }
+    .admin-btn.delete { border-color: rgba(255, 120, 120, 0.45); color: #ff8989; }
+
+    .status-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .status-badge.pending { background: rgba(255, 210, 122, 0.16); color: #ffd27a; }
+    .status-badge.approved { background: rgba(140, 245, 187, 0.15); color: #8cf5bb; }
+    .status-badge.rejected { background: rgba(255, 120, 120, 0.15); color: #ff8989; }
+
+    @media (max-width: 980px) {
+      .reviews-layout { grid-template-columns: 1fr; }
+      .reviews-grid { grid-template-columns: 1fr 1fr; }
+      .admin-stats { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 620px) {
+      .reviews-grid { grid-template-columns: 1fr; }
+      .rating-summary-card, .review-form-card, .admin-card { padding: 20px; }
+      .rating-avg { font-size: 2.9rem; }
+    }
+
     /* Responsive */
     @media (max-width: 980px) {
       .nav-links { display: none; }
@@ -1299,6 +1761,7 @@
         <li><a href="#portal">Channels</a></li>
         <li><a href="#features">Features</a></li>
         <li><a href="#about">About</a></li>
+        <li><a href="#reviews">Reviews</a></li>
         <li><a href="#support">Support</a></li>
         <li><a href="#rules">Rules</a></li>
       </ul>
@@ -1322,6 +1785,7 @@
     <a href="#portal">Quick Channels</a>
     <a href="#features">Features</a>
     <a href="#about">About Us</a>
+    <a href="#reviews">Reviews &amp; Ratings</a>
     <a href="#support">Support &amp; SOUL Tag</a>
     <a href="#rules">Server Rules</a>
   </div>
@@ -1606,6 +2070,98 @@
           <div style="margin-top: 24px;">
             <button class="btn-secondary join-trigger" data-target="invite">Open Ticket on Discord ↗</button>
           </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMMUNITY REVIEWS & RATINGS -->
+  <section id="reviews">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="section-kicker">Community Love</span>
+          <h2 class="section-title">Rate your Soulmates experience</h2>
+          <p class="section-sub">Apna experience share karo — aapka feedback poori community ke liye hai. Har review admin approval ke baad live hota hai.</p>
+        </div>
+      </div>
+
+      <div class="reviews-layout">
+        <div class="rating-summary-card tilt reveal">
+          <div class="rating-summary-top">
+            <div class="rating-avg" id="avgRating">—</div>
+            <div>
+              <div class="stars-display" id="avgStars" aria-hidden="true"></div>
+              <div class="rating-count" id="ratingCount">No reviews yet</div>
+            </div>
+          </div>
+          <div class="rating-bars" id="ratingBars"></div>
+          <div class="rating-note">100% community-verified votes • stored securely on the server</div>
+        </div>
+
+        <div class="review-form-card reveal">
+          <h3>Write a review</h3>
+          <p class="review-form-sub">Star rating zaroori hai. Name optional hai.</p>
+          <form id="reviewForm" novalidate>
+            <div class="star-input" id="starInput" role="radiogroup" aria-label="Your star rating"></div>
+            <div class="star-input-hint" id="starHint">Tap a star to rate</div>
+            <input type="hidden" name="rating" id="ratingValue" value="0" />
+            <div class="form-row">
+              <label for="reviewName">Name <span>(optional)</span></label>
+              <input type="text" id="reviewName" name="name" maxlength="40" placeholder="Anonymous" autocomplete="name" />
+            </div>
+            <div class="form-row">
+              <label for="reviewText">Your review <span>(required)</span></label>
+              <textarea id="reviewText" name="review" rows="4" maxlength="1000" placeholder="Tell us what you love about Soulmates Hub™..." required></textarea>
+            </div>
+            <input type="text" id="reviewWebsite" name="website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <button type="submit" class="btn-primary review-submit" id="reviewSubmitBtn">Submit Review</button>
+            <p class="form-message" id="reviewFormMsg" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+
+      <div class="reviews-list-head reveal">
+        <div>
+          <span class="section-kicker">Latest Reviews</span>
+          <h3 class="reviews-list-title">What the fam says</h3>
+        </div>
+        <button class="btn-secondary" id="loadMoreBtn" type="button" hidden>Show more reviews</button>
+      </div>
+      <div class="reviews-grid" id="reviewsGrid"></div>
+      <div class="reviews-empty" id="reviewsEmpty">No approved reviews yet. Be the first to share your vibe!</div>
+    </div>
+  </section>
+
+  <!-- ADMIN-ONLY REVIEW MODERATION (hidden; open with /?admin=1) -->
+  <section id="adminPanel" class="admin-panel" hidden>
+    <div class="container">
+      <div class="admin-card">
+        <div class="admin-head">
+          <div>
+            <span class="section-kicker">Admin Only</span>
+            <h2 class="section-title" style="font-size: clamp(1.6rem, 3vw, 2.2rem);">Review moderation</h2>
+          </div>
+          <button class="btn-secondary" id="adminLogoutBtn" type="button" hidden>Log out</button>
+        </div>
+
+        <form id="adminLoginForm" class="admin-login">
+          <input type="password" id="adminPassword" placeholder="Admin password" autocomplete="current-password" required />
+          <button class="btn-primary" type="submit">Unlock Dashboard</button>
+        </form>
+        <p class="form-message" id="adminLoginMsg" role="status" aria-live="polite"></p>
+
+        <div id="adminDashboard" hidden>
+          <div class="admin-stats" id="adminStats"></div>
+          <div class="rating-bars" id="adminBreakdown" style="margin-bottom:18px;"></div>
+          <div class="admin-tabs" id="adminTabs">
+            <button class="admin-tab active" data-filter="pending" type="button">Pending</button>
+            <button class="admin-tab" data-filter="approved" type="button">Approved</button>
+            <button class="admin-tab" data-filter="rejected" type="button">Rejected</button>
+            <button class="admin-tab" data-filter="all" type="button">All</button>
+          </div>
+          <div class="admin-list" id="adminList"></div>
+          <div class="reviews-empty" id="adminEmpty" hidden>No reviews in this filter.</div>
         </div>
       </div>
     </div>
@@ -2124,6 +2680,366 @@
     }
 
     requestAnimationFrame(render3D);
+  </script>
+
+  <script>
+    // =========================================================================
+    //  RATINGS & REVIEWS SYSTEM (backed by /api/reviews + SQLite on the server)
+    // =========================================================================
+    (function () {
+      const STAR_PATH = "M12 2.6l2.9 6.05 6.6.85-4.85 4.55 1.22 6.55L12 17.4l-5.87 3.2 1.22-6.55L2.5 9.5l6.6-.85L12 2.6z";
+      const state = { rating: 0, hover: 0, offset: 0, limit: 6, total: 0, loading: false };
+      const $ = (id) => document.getElementById(id);
+
+      function makeStar(filled) {
+        return '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="star-svg' + (filled ? ' lit' : '') + '" d="' + STAR_PATH + '"></path></svg>';
+      }
+
+      function starsMarkup(rating) {
+        let html = "";
+        for (let i = 1; i <= 5; i++) html += makeStar(i <= rating);
+        return html;
+      }
+
+      function esc(s) {
+        return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+      }
+
+      function formatDate(iso) {
+        try {
+          const d = new Date(iso);
+          if (isNaN(d.getTime())) return "";
+          return d.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
+        } catch { return ""; }
+      }
+
+      async function api(path, options) {
+        const opts = options || {};
+        const headers = { ...(opts.headers || {}) };
+        if (opts.body) headers["Content-Type"] = headers["Content-Type"] || "application/json";
+        const res = await fetch(path, {
+          credentials: "same-origin",
+          method: opts.method || "GET",
+          body: opts.body,
+          headers: { Accept: "application/json", ...headers }
+        });
+        let data = null;
+        try { data = await res.json(); } catch {}
+        if (!res.ok) {
+          const err = new Error((data && data.error) || "Something went wrong.");
+          err.status = res.status;
+          throw err;
+        }
+        return data;
+      }
+
+      // ---- Interactive star selector ----
+      const starInput = $("starInput");
+      const ratingValue = $("ratingValue");
+      const starHint = $("starHint");
+      starInput.innerHTML = [1, 2, 3, 4, 5].map((v) =>
+        '<button type="button" class="star-btn" data-value="' + v + '" role="radio" aria-checked="false" aria-label="' + v + ' star' + (v > 1 ? 's' : '') + '">' + makeStar(false) + '</button>'
+      ).join("");
+      const starBtns = Array.from(document.querySelectorAll(".star-btn"));
+
+      function paintStars() {
+        const active = state.hover || state.rating;
+        starBtns.forEach((btn) => {
+          const v = Number(btn.dataset.value);
+          btn.classList.toggle("lit", v <= active);
+          btn.setAttribute("aria-checked", v === state.rating ? "true" : "false");
+        });
+        starHint.textContent = state.hover
+          ? state.hover + " star" + (state.hover > 1 ? "s" : "")
+          : state.rating
+            ? "You picked " + state.rating + " star" + (state.rating > 1 ? "s" : "")
+            : "Tap a star to rate";
+      }
+
+      starBtns.forEach((btn) => {
+        btn.addEventListener("mouseenter", () => { state.hover = Number(btn.dataset.value); paintStars(); });
+        btn.addEventListener("mouseleave", () => { state.hover = 0; paintStars(); });
+        btn.addEventListener("click", () => {
+          state.rating = Number(btn.dataset.value);
+          ratingValue.value = String(state.rating);
+          paintStars();
+        });
+      });
+      paintStars();
+
+      // ---- Public reviews rendering ----
+      function renderSummary(stats) {
+        const avg = Number(stats.average) || 0;
+        $("avgRating").textContent = stats.total ? avg.toFixed(1) : "—";
+        $("avgStars").innerHTML = starsMarkup(Math.round(avg));
+        $("ratingCount").textContent = stats.total
+          ? "Based on " + stats.total + " review" + (stats.total === 1 ? "" : "s")
+          : "No reviews yet";
+
+        const bars = $("ratingBars");
+        bars.innerHTML = stats.breakdown.map((b) =>
+          '<div class="rating-bar-row">' +
+            '<span class="star-label">' + b.stars + ' ★</span>' +
+            '<div class="bar-track"><div class="bar-fill" data-pct="' + b.percent + '"></div></div>' +
+            '<span class="bar-pct">' + b.percent + '%</span>' +
+          '</div>'
+        ).join("");
+        requestAnimationFrame(() => {
+          bars.querySelectorAll(".bar-fill").forEach((el) => { el.style.width = el.dataset.pct + "%"; });
+        });
+      }
+
+      function reviewCard(r) {
+        const initial = String(r.name || "A").trim().charAt(0).toUpperCase() || "A";
+        return '<article class="review-card">' +
+          '<div class="review-top">' +
+            '<div class="review-avatar" aria-hidden="true">' + esc(initial) + '</div>' +
+            '<div>' +
+              '<div class="review-name">' + esc(r.name) + '</div>' +
+              '<div class="review-date">' + esc(formatDate(r.created_at)) + '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="review-stars" aria-label="' + r.rating + ' out of 5 stars">' + starsMarkup(r.rating) + '</div>' +
+          '<p class="review-text">' + esc(r.review) + '</p>' +
+        '</article>';
+      }
+
+      let firstLoad = true;
+      async function loadReviews(reset) {
+        if (state.loading) return;
+        state.loading = true;
+        try {
+          if (reset) state.offset = 0;
+          const data = await api("/api/reviews?offset=" + state.offset + "&limit=" + state.limit);
+          state.total = data.total;
+          if (reset) $("reviewsGrid").innerHTML = "";
+          $("reviewsGrid").insertAdjacentHTML("beforeend", data.reviews.map(reviewCard).join(""));
+          state.offset += data.reviews.length;
+          renderSummary(data.stats);
+          $("reviewsEmpty").style.display = data.total === 0 ? "block" : "none";
+          $("reviewsEmpty").textContent = "No approved reviews yet. Be the first to share your vibe!";
+          $("loadMoreBtn").hidden = !data.hasMore;
+        } catch (err) {
+          if (firstLoad) {
+            $("reviewsEmpty").style.display = "block";
+            $("reviewsEmpty").textContent = "Reviews load nahi ho paye. Make sure the server is running (npm start).";
+          }
+          console.error("Reviews load failed:", err);
+        } finally {
+          state.loading = false;
+          firstLoad = false;
+        }
+      }
+
+      $("loadMoreBtn").addEventListener("click", () => loadReviews(false));
+      loadReviews(true);
+
+      // ---- Submit review form ----
+      const form = $("reviewForm");
+      const formMsg = $("reviewFormMsg");
+      const submitBtn = $("reviewSubmitBtn");
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        formMsg.textContent = "";
+        formMsg.className = "form-message";
+        const rating = Number(ratingValue.value || state.rating);
+        const reviewText = $("reviewText").value.trim();
+        const name = $("reviewName").value.trim();
+        const website = $("reviewWebsite").value;
+
+        if (!Number.isInteger(rating) || rating < 1 || rating > 5) {
+          formMsg.textContent = "Please select a star rating first.";
+          formMsg.className = "form-message error";
+          return;
+        }
+        if (reviewText.length < 3) {
+          formMsg.textContent = "Please write a review of at least 3 characters.";
+          formMsg.className = "form-message error";
+          return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Submitting...";
+        try {
+          const data = await api("/api/reviews", {
+            method: "POST",
+            body: JSON.stringify({ name, rating, review: reviewText, website })
+          });
+          formMsg.textContent = data.message || "Thanks! Your review was submitted.";
+          formMsg.className = "form-message success";
+          form.reset();
+          state.rating = 0;
+          ratingValue.value = "0";
+          paintStars();
+        } catch (err) {
+          formMsg.textContent = err.message || "Could not submit review. Please try again.";
+          formMsg.className = "form-message error";
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Submit Review";
+        }
+      });
+
+      // ---- Admin dashboard (hidden until opened with /?admin=1 or #admin) ----
+      const adminPanel = $("adminPanel");
+      const adminLoginForm = $("adminLoginForm");
+      const adminLoginMsg = $("adminLoginMsg");
+      const adminDashboard = $("adminDashboard");
+      const adminLogoutBtn = $("adminLogoutBtn");
+      const adminList = $("adminList");
+      const adminEmpty = $("adminEmpty");
+      let adminKey = sessionStorage.getItem("sm_admin_key") || "";
+      let adminFilter = "pending";
+
+      function isAdminRequested() {
+        return new URLSearchParams(location.search).get("admin") === "1" || location.hash === "#admin";
+      }
+
+      function adminMsg(text, type) {
+        adminLoginMsg.textContent = text || "";
+        adminLoginMsg.className = "form-message" + (type ? " " + type : "");
+      }
+
+      function renderAdminBars(container, stats) {
+        container.innerHTML = stats.breakdown.map((b) =>
+          '<div class="rating-bar-row">' +
+            '<span class="star-label">' + b.stars + ' ★</span>' +
+            '<div class="bar-track"><div class="bar-fill" data-pct="' + b.percent + '"></div></div>' +
+            '<span class="bar-pct">' + b.percent + '%</span>' +
+          '</div>'
+        ).join("");
+        requestAnimationFrame(() => {
+          container.querySelectorAll(".bar-fill").forEach((el) => { el.style.width = el.dataset.pct + "%"; });
+        });
+      }
+
+      function renderAdminStats(data) {
+        const avg = data.statsAll.average || 0;
+        $("adminStats").innerHTML =
+          '<div class="admin-stat"><div class="val">' + data.counts.total + '</div><div class="lbl">Total votes</div></div>' +
+          '<div class="admin-stat"><div class="val">' + data.counts.pending + '</div><div class="lbl">Pending</div></div>' +
+          '<div class="admin-stat"><div class="val">' + data.counts.approved + '</div><div class="lbl">Approved</div></div>' +
+          '<div class="admin-stat"><div class="val">' + (data.counts.total ? Number(avg).toFixed(1) : "—") + ' <span style="font-size:0.8rem;color:var(--subtle)">/ 5</span></div><div class="lbl">Avg rating</div></div>';
+        renderAdminBars($("adminBreakdown"), data.statsAll);
+      }
+
+      function renderAdminList(reviews) {
+        adminEmpty.hidden = reviews.length > 0;
+        adminList.innerHTML = reviews.map((r) =>
+          '<div class="admin-row" data-id="' + r.id + '">' +
+            '<div class="admin-row-main">' +
+              '<div class="admin-row-meta">' +
+                '<strong>' + esc(r.name) + '</strong>' +
+                '<span class="review-stars" aria-label="' + r.rating + ' out of 5">' + starsMarkup(r.rating) + '</span>' +
+                '<span class="status-badge ' + esc(r.status) + '">' + esc(r.status) + '</span>' +
+                '<span style="color:var(--subtle)">' + esc(formatDate(r.created_at)) + '</span>' +
+              '</div>' +
+              '<p class="admin-row-review">' + esc(r.review) + '</p>' +
+            '</div>' +
+            '<div class="admin-row-actions">' +
+              (r.status !== "approved" ? '<button class="admin-btn approve" data-action="approved" data-id="' + r.id + '" type="button">Approve</button>' : '') +
+              (r.status !== "rejected" ? '<button class="admin-btn reject" data-action="rejected" data-id="' + r.id + '" type="button">Reject</button>' : '') +
+              '<button class="admin-btn delete" data-action="delete" data-id="' + r.id + '" type="button">Delete</button>' +
+            '</div>' +
+          '</div>'
+        ).join("");
+      }
+
+      async function loadAdmin() {
+        if (!adminKey) return;
+        try {
+          const data = await api("/api/admin/reviews?status=" + adminFilter, { headers: { "x-admin-key": adminKey } });
+          adminDashboard.hidden = false;
+          adminLoginForm.hidden = true;
+          adminLogoutBtn.hidden = false;
+          adminMsg("", "");
+          renderAdminStats(data);
+          renderAdminList(data.reviews);
+        } catch (err) {
+          if (err.status === 401 || err.status === 503) {
+            adminKey = "";
+            sessionStorage.removeItem("sm_admin_key");
+            adminDashboard.hidden = true;
+            adminLoginForm.hidden = false;
+            adminLogoutBtn.hidden = true;
+          }
+          adminMsg(err.message || "Could not load reviews.", "error");
+        }
+      }
+
+      function showAdmin() {
+        adminPanel.hidden = false;
+        if (adminKey) loadAdmin();
+        setTimeout(() => adminPanel.scrollIntoView({ behavior: "smooth", block: "start" }), 150);
+      }
+
+      adminLoginForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const password = $("adminPassword").value;
+        adminMsg("", "");
+        try {
+          await api("/api/admin/login", {
+            method: "POST",
+            body: JSON.stringify({ password })
+          });
+          adminKey = password;
+          sessionStorage.setItem("sm_admin_key", adminKey);
+          adminLoginForm.reset();
+          await loadAdmin();
+        } catch (err) {
+          adminMsg(err.message || "Login failed.", "error");
+        }
+      });
+
+      adminLogoutBtn.addEventListener("click", () => {
+        adminKey = "";
+        sessionStorage.removeItem("sm_admin_key");
+        adminDashboard.hidden = true;
+        adminLoginForm.hidden = false;
+        adminLogoutBtn.hidden = true;
+        adminMsg("Logged out.", "");
+      });
+
+      $("adminTabs").addEventListener("click", (e) => {
+        const tab = e.target.closest(".admin-tab");
+        if (!tab) return;
+        adminFilter = tab.dataset.filter;
+        document.querySelectorAll(".admin-tab").forEach((t) => t.classList.toggle("active", t === tab));
+        loadAdmin();
+      });
+
+      adminList.addEventListener("click", async (e) => {
+        const btn = e.target.closest("button[data-action]");
+        if (!btn) return;
+        const id = btn.dataset.id;
+        const action = btn.dataset.action;
+        if (action === "delete" && !window.confirm("Delete this review permanently?")) return;
+        btn.disabled = true;
+        try {
+          if (action === "delete") {
+            await api("/api/admin/reviews/" + id, { method: "DELETE", headers: { "x-admin-key": adminKey } });
+          } else {
+            await api("/api/admin/reviews/" + id, {
+              method: "PATCH",
+              headers: { "x-admin-key": adminKey },
+              body: JSON.stringify({ status: action })
+            });
+          }
+          await loadAdmin();
+          await loadReviews(true);
+        } catch (err) {
+          adminMsg(err.message || "Action failed.", "error");
+          btn.disabled = false;
+        }
+      });
+
+      if (isAdminRequested()) showAdmin();
+      window.addEventListener("hashchange", () => {
+        if (isAdminRequested()) showAdmin();
+        else if (!adminPanel.hidden) adminPanel.hidden = true;
+      });
+    })();
   </script>
 </body>
 </html>
